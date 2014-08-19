@@ -1,0 +1,15 @@
+#+title: TO-DO List (stub)
+
+* 優先度高
+- 宣言 (declarations) の構文が一切通らないのを直す
+- pointer の semantics を再確認
+- 現在の実装だと、 *浮いた* continue などが、近くのループに飛ぶようにコ
+  ンパイルされてしまう可能性あり
+
+* 優先度低
+- 関数定義、型定義を通せるように
+- entry point を expression, statement, compilation unit の三つに
+
+
+* たぶんやらない
+- reader macro で escape をしないようにする。
