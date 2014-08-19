@@ -2,8 +2,8 @@ Welcome to the with-c-syntax wiki!
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/qiita-introduction][Qiita に投げた記事の草稿 機能紹介まで]]
 
-  http://qiita.com/y2q_actionman/items/0a7737710ba647697832 前半
+  [[http://qiita.com/y2q_actionman/items/0a7737710ba647697832]] 前半
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/qiita-implementation][Qiita に投げた記事の草稿 実装概説まで]]
 
-  http://qiita.com/y2q_actionman/items/0a7737710ba647697832 後半
+  [[http://qiita.com/y2q_actionman/items/0a7737710ba647697832]] 後半
