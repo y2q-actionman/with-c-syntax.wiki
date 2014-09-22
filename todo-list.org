@@ -2,10 +2,12 @@
 
 * 優先度高
 - ネストした構造の初期化
-- pointer の semantics を再確認
+- pointer
   - ~progv~ の必要性とは？
   - ポインタの scope の問題。展開のたびに pointer 変数リストを消すとま
     ずい。「そこて定義したもの」だけ消すように。
+    - ~enum const~ や、 ~typedef~ 名も同様
+  - 構造体メンバへのポインタ。 ~get-setf-expansion~ で取る？
 - ~typedef~
 - cast, sizeof の見直し
 
@@ -13,6 +15,11 @@
 - compilation unit からの展開では、ネストして展開すべき
 
 - struct を defclass に戻し、関数の警告を止める方法を探す。
+  toplevel は defclass にしたい・・
+
+- ~const~ への代入を警告
+
+- variadic func
 
 * たぶんやらない
 - reader macro で escape をしないようにする。

@@ -6,10 +6,23 @@
           dynamic-extent が欲しいが、警告が出まくるので保留。)
 - register :: ~auto~ と同様だが、ポインタが取られていると *警告* を出す。
               (現状、エラーにはしてない)。
+	      ~dynamic-extent~ が付く。
 - extern :: 何にも展開しない。 自然にサポートされてるはず。
 - (global) :: ~defvar~ する。
 - static :: 内部の記憶域として、 ~gensym~ を ~defvar~ する。 static 変
             数の名前は、この ~gensym~ へと ~symbol-macrolet~ される。
+
+関数の宣言は、 ~extern~ と同様の扱いとする。つまり、何もしない。
+
+* qualifier の実装
+- const :: 状況に応じて実装中。
+  - 構造体メンバ :: ~setf~ 関数を定義しない。現状、 runtime にしか見つ
+                    からない。
+  - 普通の変数 :: 未実装。なんとかして、コンパイル時検査で発見
+                  するか、 closure に symbol-macrolet するか。
+  - ポインタの指す先 :: 未実装。 writer 関数を与えないように？
+- volatile :: 何もしていない。意味を再現するなら、処理系拡張に潜る必要
+              がある。そこまでする価値が見い出せない。
 
 * 展開による副作用一覧
 - ~make-psendo-pointer~ による、ポインタ環境の変更
