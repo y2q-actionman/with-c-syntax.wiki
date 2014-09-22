@@ -1,0 +1,19 @@
+#+title: 仕様 (stub)
+
+* storage-class の実装
+- auto :: lexical に bind. ポインタが取られていた場合は、 ~progv~ で
+          dynamic に bind しなおす。(auto の意味的には、
+          dynamic-extent が欲しいが、警告が出まくるので保留。)
+- register :: ~auto~ と同様だが、ポインタが取られていると *警告* を出す。
+              (現状、エラーにはしてない)。
+- extern :: 何にも展開しない。 自然にサポートされてるはず。
+- (global) :: ~defvar~ する。
+- static :: 内部の記憶域として、 ~gensym~ を ~defvar~ する。 static 変
+            数の名前は、この ~gensym~ へと ~symbol-macrolet~ される。
+
+* 展開による副作用一覧
+- ~make-psendo-pointer~ による、ポインタ環境の変更
+- 関数定義すると ~defun~ される。
+- global な変数を作ると ~defvar~ される。
+
+- 構造体定義すると、外の関数を見に行こうとする。

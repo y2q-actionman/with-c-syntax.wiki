@@ -1,15 +1,27 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- 宣言 (declarations) の構文が一切通らないのを直す
+- ネストした構造の初期化
 - pointer の semantics を再確認
-- 現在の実装だと、 *浮いた* continue などが、近くのループに飛ぶようにコ
-  ンパイルされてしまう可能性あり
+  - ~progv~ の必要性とは？
+  - ポインタの scope の問題。展開のたびに pointer 変数リストを消すとま
+    ずい。「そこて定義したもの」だけ消すように。
+- ~typedef~
+- cast, sizeof の見直し
 
 * 優先度低
-- 関数定義、型定義を通せるように
-- entry point を expression, statement, compilation unit の三つに
+- compilation unit からの展開では、ネストして展開すべき
 
+- struct を defclass に戻し、関数の警告を止める方法を探す。
 
 * たぶんやらない
 - reader macro で escape をしないようにする。
+- keyword を keyword symbol に (余計?)
+
+* DONE 2014-09-22
+- 宣言 (declarations) の構文が一切通らないのを直す
+- 現在の実装だと、 *浮いた* continue などが、近くのループに飛ぶようにコ
+  ンパイルされてしまう可能性あり
+- 関数定義、型定義を通せるように
+- entry point を expression, statement, compilation unit の三つに
+  - 式文以外の statement と、 compilation unit にした
