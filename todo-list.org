@@ -1,22 +1,28 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- 構造体
-  - standard-object を継承させた、独自 object を定義
+    
 - pointer
-  - ~progv~ の必要性とは？
   - 構造体メンバへのポインタ。 ~get-setf-expansion~ で取る？
 - ~typedef~
 - cast, sizeof の見直し
+- variadic func
 
 * 優先度低
+- ~progv~ の必要性とは？
 - compilation unit からの展開では、ネストして展開すべき?
 - ~const~ への代入を警告
-- variadic func
+- 「何かよく分からない型」を宣言する機能。普通の Lisp 型を導入したい場合に。
+  ~auto~ ? 省略時を ~t~ にする？
 
 * たぶんやらない
 - reader macro で escape をしないようにする。
 - keyword を keyword symbol に (余計?)
+
+* DONE 2014-09-24
+** 構造体 standard-object を継承させた、独自 object を定義
+** 実は、 ~with-c-syntax~ で bind する機能は不要？
+   宣言も入ったし。
 
 * DONE 2014-09-23
 ** ネストした構造の初期化
