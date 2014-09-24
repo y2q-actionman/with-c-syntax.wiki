@@ -1,6 +1,8 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
+- 構造体
+  - standard-object を継承させた、独自 object を定義
 - pointer
   - ~progv~ の必要性とは？
   - 構造体メンバへのポインタ。 ~get-setf-expansion~ で取る？
