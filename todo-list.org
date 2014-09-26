@@ -5,7 +5,6 @@
 - pointer
   - 構造体メンバへのポインタ。 ~get-setf-expansion~ で取る？
 - ~typedef~
-- cast, sizeof の見直し
 - variadic func
 
 * 優先度低
@@ -14,16 +13,21 @@
 - ~const~ への代入を警告
 - 「何かよく分からない型」を宣言する機能。普通の Lisp 型を導入したい場合に。
   ~auto~ ? 省略時を ~t~ にする？
+- 関数ポインタとその構文
+- せめて宣言部分については型の確認をする。
+- フィールド参照について、型を見て slot-value を導入する??
 
 * たぶんやらない
 - reader macro で escape をしないようにする。
 - keyword を keyword symbol に (余計?)
 
+* DONE 2014-09-25
+- cast, sizeof の見直し
+
 * DONE 2014-09-24
 ** 構造体 standard-object を継承させた、独自 object を定義
 ** 実は、 ~with-c-syntax~ で bind する機能は不要？
    宣言も入ったし。
-
 * DONE 2014-09-23
 ** ネストした構造の初期化
 ** struct を defclass に戻し、関数の警告を止める方法を探す。

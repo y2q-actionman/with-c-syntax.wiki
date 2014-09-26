@@ -24,9 +24,44 @@
 - volatile :: 何もしていない。意味を再現するなら、処理系拡張に潜る必要
               がある。そこまでする価値が見い出せない。
 
+* Lisp 型との対応
+** 一番左 (decl-specs) に出てくる型
+処理関数: ~finalize-type-spec~
+
+- 整数
+  - char, signed char :: ~(signed-byte 8)~
+  - unsigned char :: ~(unsigned-byte 8)~
+  - int, signed int, unsigned int :: ~fixnum~
+  - short, signed short :: ~(signed-byte 16)~
+  - unsigned short :: ~(unsigned-byte 16)~
+  - long, signed long :: ~(signed-byte 32)~
+  - unsigned long :: ~(unsigned-byte 32)~
+  - long long, signed long long :: ~(signed-byte 64)~
+  - unsigned long long :: ~(unsigned-byte 64)~
+- 浮動小数点数
+  - short float :: ~short-float~ (拡張)
+  - float :: ~single-float~
+  - double :: ~double-float~
+  - long double :: ~long-float~
+- void :: ~nil~
+- enum :: ~fixnum~
+- struct, union :: ~wcs-struct~ (wcs-struct.lisp で定義)
+
+** declarator としての型
+処理関数: ~expand-init-declarator-init~
+
+- ポインタ :: ~psendo-pointer~ (fixnum の deftype)
+- 関数 :: ~function~ 
+- 配列 :: ~(simple-array t (次元数))~
+
+* sizeof の仕様
+配列についてのみ、 要素数 (~array-total-size~ と同等) を返す。
+その他は、 1 を返す。
+
 * 展開による副作用一覧
 - ~make-psendo-pointer~ による、ポインタ環境の変更
 - 関数定義すると ~defun~ される。
 - global な変数を作ると ~defvar~ される。
 
 - 構造体定義すると、外の関数を見に行こうとする。
+
