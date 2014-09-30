@@ -1,25 +1,35 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-    
-- pointer
-  - 構造体メンバへのポインタ。 ~get-setf-expansion~ で取る？
 - ~typedef~
+  - cl-yacc の先読みの仕様で、 typedef 定義してちょうど次の token に typedef 名を置けない。
+  - ~typedef~ 名にしたシンボルは、変数名としては使えなくなる。
 - variadic func
+  - CPP がないので、 ~va_arg~ の第二引数でエラーが出る。
+  - Lisp syntax で呼べば大丈夫なようにはした。
 
 * 優先度低
-- ~progv~ の必要性とは？
 - compilation unit からの展開では、ネストして展開すべき?
 - ~const~ への代入を警告
-- 「何かよく分からない型」を宣言する機能。普通の Lisp 型を導入したい場合に。
-  ~auto~ ? 省略時を ~t~ にする？
-- 関数ポインタとその構文
 - せめて宣言部分については型の確認をする。
-- フィールド参照について、型を見て slot-value を導入する??
 
 * たぶんやらない
 - reader macro で escape をしないようにする。
 - keyword を keyword symbol に (余計?)
+
+* DONE <2014-09-30 Tue>
+- pointer
+  - 構造体メンバへのポインタ。
+    ~lispify-address-of~
+  - 多次元配列の中の低い次元の配列へのポインタ
+    ~lispify-address-of~ と ~psendo-pointer~
+  - ~progv~ の必要性とは？
+    ~symbol-value~ を使う限り、必要。。
+- 「何かよく分からない型」を宣言する機能。普通の Lisp 型を導入したい場合に。
+  型名を省略すると ~T~ になる。
+- フィールド参照について、型を見て slot-value を導入する??
+  フィールド参照は、 ~wcs-struct-field~ になった。
+- 関数ポインタとその構文
 
 * DONE 2014-09-25
 - cast, sizeof の見直し

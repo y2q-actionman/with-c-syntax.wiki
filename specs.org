@@ -44,7 +44,7 @@
   - double :: ~double-float~
   - long double :: ~long-float~
 - void :: ~nil~
-- enum :: ~fixnum~
+- enum :: ~wcs-enum~ (~fixnum~ の ~deftype~)
 - struct, union :: ~wcs-struct~ (wcs-struct.lisp で定義)
 
 ** declarator としての型
