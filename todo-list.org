@@ -1,21 +1,56 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- ~typedef~
-  - cl-yacc の先読みの仕様で、 typedef 定義してちょうど次の token に typedef 名を置けない。
-  - ~typedef~ 名にしたシンボルは、変数名としては使えなくなる。
-- variadic func
-  - CPP がないので、 ~va_arg~ の第二引数でエラーが出る。
-  - Lisp syntax で呼べば大丈夫なようにはした。
+- read case. C では必須。専用 reader の機能にするか。
+- enum を symbol-macro にすると、衝突する？
 
 * 優先度低
-- compilation unit からの展開では、ネストして展開すべき?
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
+
+* cleanup issue
+- reader macro の名前と仕様を変える。
+  - safe :: 絶対安全。 #! のみ。 これだけは、文字を変えれるようにする？
+  - conservative :: 単独の , と : のみ
+  - aggressive :: { } [ ] . を入れる。
+  - overkill :: 現仕様
+  - insane :: 現仕様の *crazy* から改名
+- gensym 名から括弧を消す。
+- alexandria と同名のものがある。そっちを採用する。
+  そもそも、 alexandria から import-from する。
 
 * たぶんやらない
 - reader macro で escape をしないようにする。
 - keyword を keyword symbol に (余計?)
+
+* 要仕様化
+** ~typedef~
+- cl-yacc の先読みの仕様で、 typedef 定義してちょうど次の token に typedef 名を置けない。
+  次の行に ~void;~ を置いて回避可能。
+
+- ~typedef~ 名にしたシンボルは、変数名としては使えなくなる。
+  やりようがない。まあ問題ない制限？
+
+** variadic func
+- ~va_arg()~ の第二引数でエラーが出る。
+  CPP 相当の、 parser の前に動く仕組みがないのが原因。
+  第二引数は不要にした。また、 Lisp syntax で呼べば大丈夫なようにはした。
+
+** 各所の展開が、「寄せ」られる。
+- Statement 展開
+  宣言が、全部上に寄せられる。
+
+- Toplevel 展開
+  (stub)
+
+* DONE <2014-10-03 金>
+- predefined typename
+  C標準 typedef と、標準Lisp型名のみ。
+- 要仕様化へいくつか移動。
+
+* DONE <2014-10-02 木>
+- reader macro
+  基本形完成
 
 * DONE <2014-09-30 Tue>
 - pointer
