@@ -17,7 +17,8 @@
   - insane :: 現仕様の *crazy* から改名
 - gensym 名から括弧を消す。
 - alexandria と同名のものがある。そっちを採用する。
-  そもそも、 alexandria から import-from する。
+  そもそも、 alexandria から必要なシンボルを import-from する。
+  cl-yacc も同様。
 
 * たぶんやらない
 - reader macro で escape をしないようにする。
@@ -42,6 +43,11 @@
 
 - Toplevel 展開
   (stub)
+
+** reader macro
+- 各仕様
+
+- ある程度酷くなると、 slime が混乱する問題。 
 
 * DONE <2014-10-03 金>
 - predefined typename
