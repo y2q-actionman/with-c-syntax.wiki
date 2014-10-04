@@ -2,11 +2,16 @@
 
 * 優先度高
 - read case. C では必須。専用 reader の機能にするか。
+- reader macro
+  - Lisp 括弧は indent で・・?
+  - C 構文 ON/OFF を指定する reader macro?
+    ~#n{ ... }#~ の中だけを指定のレベルの reader macro で読む、とか
 - enum を symbol-macro にすると、衝突する？
 
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
+- typedef lisp-exp
 
 * cleanup issue
 - reader macro の名前と仕様を変える。
@@ -15,13 +20,8 @@
   - aggressive :: { } [ ] . を入れる。
   - overkill :: 現仕様
   - insane :: 現仕様の *crazy* から改名
-- gensym 名から括弧を消す。
-- alexandria と同名のものがある。そっちを採用する。
-  そもそも、 alexandria から必要なシンボルを import-from する。
-  cl-yacc も同様。
 
 * たぶんやらない
-- reader macro で escape をしないようにする。
 - keyword を keyword symbol に (余計?)
 
 * 要仕様化
@@ -48,6 +48,13 @@
 - 各仕様
 
 - ある程度酷くなると、 slime が混乱する問題。 
+
+* DONE <2014-10-04 Sat>
+** cleanup
+- gensym 名から括弧を消す。
+- alexandria と同名のものがある。そっちを採用する。
+  そもそも、 alexandria から必要なシンボルを import-from する。
+  cl-yacc も同様。
 
 * DONE <2014-10-03 金>
 - predefined typename
