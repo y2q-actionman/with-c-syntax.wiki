@@ -1,7 +1,6 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- static function
 
 * 優先度低
 - ~const~ への代入を警告
@@ -42,6 +41,11 @@
   代入はエラーになる. symbol-macrolet により。
 
 ** とてもかっこわるい Lisp 型宣言構文
+
+** toplevel entry point
+
+* DONE <2014-10-08 水>
+- static function
 
 * DONE <2014-10-06 月>
 ** reader macro
