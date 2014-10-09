@@ -8,9 +8,11 @@
               (現状、エラーにはしてない)。
 	      ~dynamic-extent~ が付く。
 - extern :: 何にも展開しない。 自然にサポートされてるはず。
-- (global) :: ~defvar~ する。
-- static :: 内部の記憶域として、 ~gensym~ を ~defvar~ する。 static 変
-            数の名前は、この ~gensym~ へと ~symbol-macrolet~ される。
+- (global) :: ~with-c-syntax~ form が評価される度に、その時の初期値
+              で ~defparameter~ される。
+- static (translation-unit) :: local dynamic bind
+- static (statement) :: 一度だけ初期化される。(内部の記憶域として、
+     ~gensym~ を使う。)
 
 関数の宣言は、 ~extern~ と同様の扱いとする。つまり、何もしない。
 
