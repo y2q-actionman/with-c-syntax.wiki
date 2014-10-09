@@ -1,13 +1,13 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
+- libc case sensitibily
 
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
 
 * たぶんやらない
-- keyword を keyword symbol に (余計?)
 - reader macro
   - Lisp 括弧は indent で・・?
 
