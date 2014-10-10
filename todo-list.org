@@ -3,14 +3,30 @@
 * 優先度高
 - libc case sensitibily
 - Freestanding C Library
+  stdint.h, offsetof()
 
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
+- brings struct def or typedef
+  between translation unit??
+  -> merge *wcs-struct-runtime-spec-alist* and *wcs-struct-specs*
+
+- moves case conversion to preprocessor definition
+
+- addes typedef hack to preprocessor
+
+- restructure packages
+  - with-c-syntax.core
+  - with-c-syntax.stdlib
+  - with-c-syntax.test
+  - with-c-syntax :: for user, exports only ~with-c-syntax~ and ~(use|unuse)-reader~
 
 * たぶんやらない
 - reader macro
   - Lisp 括弧は indent で・・?
+- setjmp / longjmp
+  catch / throw で実装できる？？
 
 * 要仕様化
 ** ~typedef~
