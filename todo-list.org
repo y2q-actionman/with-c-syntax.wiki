@@ -2,6 +2,7 @@
 
 * 優先度高
 - libc case sensitibily
+- Freestanding C Library
 
 * 優先度低
 - ~const~ への代入を警告
