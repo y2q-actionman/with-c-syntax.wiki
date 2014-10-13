@@ -1,26 +1,19 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- libc case sensitibily
-- Freestanding C Library
-  stdint.h, offsetof()
+- "" escape sequence
+
+- remove 'wcs' prefix
+
+- ~install-wcs-struct-runtime-spec~ を呼ぶときは、
+  with-c-syntax を抜けている？？
+
+  なら、 ~*global-wcs-struct-specs*~ は不要？
+
 
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
-- brings struct def or typedef
-  between translation unit??
-  -> merge *wcs-struct-runtime-spec-alist* and *wcs-struct-specs*
-
-- moves case conversion to preprocessor definition
-
-- addes typedef hack to preprocessor
-
-- restructure packages
-  - with-c-syntax.core
-  - with-c-syntax.stdlib
-  - with-c-syntax.test
-  - with-c-syntax :: for user, exports only ~with-c-syntax~ and ~(use|unuse)-reader~
 
 * たぶんやらない
 - reader macro
@@ -30,16 +23,8 @@
 
 * 要仕様化
 ** ~typedef~
-- cl-yacc の先読みの仕様で、 typedef 定義してちょうど次の token に typedef 名を置けない。
-  次の行に ~void;~ を置いて回避可能。
-
 - ~typedef~ 名にしたシンボルは、変数名としては使えなくなる。
   やりようがない。まあ問題ない制限？
-
-** variadic func
-- ~va_arg()~ の第二引数でエラーが出る。
-  CPP 相当の、 parser の前に動く仕組みがないのが原因。
-  第二引数は不要にした。また、 Lisp syntax で呼べば大丈夫なようにはした。
 
 ** 各所の展開が、「寄せ」られる。
 - Statement 展開
@@ -57,9 +42,60 @@
   enumconst を一度定義すると、後はどこで出てもエラーになる。
   代入はエラーになる. symbol-macrolet により。
 
-** とてもかっこわるい Lisp 型宣言構文
+** Lisp 型宣言構文
+   ~__lisp_type~
 
 ** toplevel entry point
+
+* DONE <2014-10-13 Mon>
+** Preprocessor 'typedef hack'
+- cl-yacc の先読みの仕様で、 typedef 定義してちょうど次の token に typedef 名を置けない。
+  次の行に ~void;~ を置いて回避可能。
+
+  -> Preprocessor で置かせるようにして解決
+
+** va_arg
+- ~va_arg()~ の第二引数でエラーが出る。
+  CPP 相当の、 parser の前に動く仕組みがないのが原因。
+  第二引数は不要にした。また、 Lisp syntax で呼べば大丈夫なようにはした。
+
+  -> Preprocessor で解決
+
+** __lisp_type
+- add keyword *lisp_type*
+  reducing lexer or preprocessor works
+
+** case sensitivity; move codes from lexer to preprocessor
+- libc case sensitibily
+  split case-sensitive macros and case-insensitive macros
+
+- moves case conversion to preprocessor definition
+
+** changed define-preprocessor-macro
+   - symbol :: package を含むマッチ
+   - string :: package 無視
+
+** merge *wcs-struct-runtime-spec-alist* and *wcs-struct-specs*
+
+** offsetof ()
+
+** Freestanding C Library
+   offsetof () により完結
+
+** restructure packages
+  - with-c-syntax.core
+  - with-c-syntax.stdlib
+  - with-c-syntax.test
+  - with-c-syntax :: for user, exports only ~with-c-syntax~ and ~(use|unuse)-reader~
+
+** preprocessor string concat
+
+** restructure files
+
+** export symbols for wcs type
+
+* DONE <2014-10-11 Sat>
+- Preprocessor
 
 * DONE <2014-10-08 水>
 - static function
