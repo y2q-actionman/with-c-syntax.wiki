@@ -10,6 +10,11 @@
 
   なら、 ~*global-wcs-struct-specs*~ は不要？
 
+- wcs-struct の internal-name
+
+  internal-name がないときは、それに let するのではなく、
+  global な定義を探しにいけばよい。
+
 
 * 優先度低
 - ~const~ への代入を警告
