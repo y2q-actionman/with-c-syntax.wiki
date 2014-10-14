@@ -1,8 +1,6 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- "" escape sequence
-
 - remove 'wcs' prefix
 
 - ~install-wcs-struct-runtime-spec~ を呼ぶときは、
@@ -14,6 +12,10 @@
 
   internal-name がないときは、それに let するのではなく、
   global な定義を探しにいけばよい。
+
+- recursive use
+  =(with-c-syntax () #{ ... }#)= 用
+  
 
 
 * 優先度低
@@ -51,6 +53,9 @@
    ~__lisp_type~
 
 ** toplevel entry point
+
+* DONE <2014-10-14 火>
+** "" escape sequence
 
 * DONE <2014-10-13 Mon>
 ** Preprocessor 'typedef hack'
