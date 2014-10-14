@@ -16,7 +16,13 @@
 - recursive use
   =(with-c-syntax () #{ ... }#)= 用
   
+- a new with-c-syntax using 'Vacietis' as a background.
 
+- asdf:test-system support
+
+- refine reader syntax..
+
+  named-readtable??
 
 * 優先度低
 - ~const~ への代入を警告
