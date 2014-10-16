@@ -24,9 +24,15 @@
 
   named-readtable??
 
+- global typedef support
+
+- ~add-typedef~ -> ~push-typedef~ ?
+
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
+
+- ~wchar_t~ -> Lisp char type?
 
 * たぶんやらない
 - reader macro
