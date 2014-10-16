@@ -1,28 +1,10 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- remove 'wcs' prefix
-
-- ~install-wcs-struct-runtime-spec~ を呼ぶときは、
-  with-c-syntax を抜けている？？
-
-  なら、 ~*global-wcs-struct-specs*~ は不要？
-
-- wcs-struct の internal-name
-
-  internal-name がないときは、それに let するのではなく、
-  global な定義を探しにいけばよい。
-
-- recursive use
-  =(with-c-syntax () #{ ... }#)= 用
-  
-- a new with-c-syntax using 'Vacietis' as a background.
-
-- asdf:test-system support
-
 - refine reader syntax..
-
-  named-readtable??
+  - recursive use
+     =(with-c-syntax () #{ ... }#)= 用
+  - named-readtable??
 
 - global typedef support
 
@@ -33,6 +15,13 @@
 - せめて宣言部分については型の確認をする。
 
 - ~wchar_t~ -> Lisp char type?
+
+- asdf:test-system support
+
+- a new with-c-syntax using 'Vacietis' as a background.
+
+- name confusion: field, slot, member
+
 
 * たぶんやらない
 - reader macro
@@ -66,6 +55,14 @@
 
 ** toplevel entry point
 
+* DONE <2014-10-16 Thu>
+** wcs-struct の internal-name
+- toplevel で一回使ったら、 internal-name を nil にしてしまう。
+- internal-name がないときは、それに let するのではなく、
+  global な定義を探しにいく。
+** remove 'wcs' prefix
+** defparameter の整理
+  ~*global-wcs-struct-specs*~ を消した
 * DONE <2014-10-14 火>
 ** "" escape sequence
 
