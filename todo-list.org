@@ -1,31 +1,21 @@
 #+title: TO-DO List (stub)
 
 * 優先度高
-- refine reader syntax..
-  - recursive use
-     =(with-c-syntax () #{ ... }#)= 用
-
-  とりあえず実装してみよう
-  - { } を足してコンパイルしなおしてみる機能
-  - 自明な再帰を打ち消すことで #{ }# を置けるようにする機能
-
 - condition を定義する。
 
 - global typedef support
 
 - ~add-typedef~ -> ~push-typedef~ ?
 
+- name confusion: field, slot, member
+
+- asdf:test-system support
+
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
 
-- ~wchar_t~ -> Lisp char type?
-
-- asdf:test-system support
-
 - a new with-c-syntax using 'Vacietis' as a background.
-
-- name confusion: field, slot, member
 
 - named-readtable??
 
@@ -34,6 +24,8 @@
   - Lisp 括弧は indent で・・?
 - setjmp / longjmp
   catch / throw で実装できる？？
+  もしくは condition を使うか。
+- ~wchar_t~ -> Lisp char type?
 
 * 要仕様化
 ** ~typedef~
@@ -60,6 +52,15 @@
    ~__lisp_type~
 
 ** toplevel entry point
+
+* DONE <2014-10-20 月>
+** refine reader syntax..
+  - recursive use
+     =(with-c-syntax () #{ ... }#)= 用
+
+  とりあえず実装してみよう
+  - { } を足してコンパイルしなおしてみる機能
+  - 自明な再帰を打ち消すことで #{ }# を置けるようにする機能
 
 * DONE <2014-10-16 Thu>
 ** wcs-struct の internal-name
