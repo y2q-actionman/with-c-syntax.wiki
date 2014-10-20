@@ -4,7 +4,12 @@
 - refine reader syntax..
   - recursive use
      =(with-c-syntax () #{ ... }#)= 用
-  - named-readtable??
+
+  とりあえず実装してみよう
+  - { } を足してコンパイルしなおしてみる機能
+  - 自明な再帰を打ち消すことで #{ }# を置けるようにする機能
+
+- condition を定義する。
 
 - global typedef support
 
@@ -22,6 +27,7 @@
 
 - name confusion: field, slot, member
 
+- named-readtable??
 
 * たぶんやらない
 - reader macro
