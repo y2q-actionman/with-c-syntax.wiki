@@ -3,13 +3,11 @@
 * 優先度高
 - condition を定義する。
 
-- global typedef support
-
 - ~add-typedef~ -> ~push-typedef~ ?
 
-- name confusion: field, slot, member
-
 - asdf:test-system support
+
+- fix typedef/struct def at toplevel
 
 * 優先度低
 - ~const~ への代入を警告
@@ -52,6 +50,13 @@
    ~__lisp_type~
 
 ** toplevel entry point
+
+* DONE <2014-10-21 火>
+- global typedef support
+  基本形を入れた。
+
+- name confusion: field, slot, member
+  構造体 member に統一
 
 * DONE <2014-10-20 月>
 ** refine reader syntax..
