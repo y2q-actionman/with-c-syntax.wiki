@@ -5,8 +5,6 @@
 
 - asdf:test-system support
 
-- fix typedef/struct def at toplevel
-
 * 優先度低
 - ~const~ への代入を警告
 - せめて宣言部分については型の確認をする。
@@ -29,6 +27,9 @@
 ** ~typedef~
 - ~typedef~ 名にしたシンボルは、変数名としては使えなくなる。
   やりようがない。まあ問題ない制限？
+
+- 同じ原因で、同じ名前に ~typedef~ することが出来ない。
+  どうしよう。妥当な制限か？？
 
 ** 各所の展開が、「寄せ」られる。
 - Statement 展開
@@ -54,6 +55,9 @@
 * DONE <2014-10-22 水>
 - export した、何かを定義する関数の名前
   add-, remove-, find- で妥協
+
+- fix typedef/struct def at toplevel
+  typedef には要使用化項目あり。
 
 * DONE <2014-10-21 火>
 - global typedef support
