@@ -67,3 +67,7 @@
 
 - 構造体定義すると、外の関数を見に行こうとする。
 
+* Documentation
+- 変数や定数には (internal でも) 書く
+- export する function には頑張って書く
+- export しない 変数への副作用などは、とりあえず書かない。
