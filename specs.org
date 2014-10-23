@@ -71,3 +71,20 @@
 - 変数や定数には (internal でも) 書く
 - export する function には頑張って書く
 - export しない 変数への副作用などは、とりあえず書かない。
+
+* Toplevel form としてのコンパイル
+現状の方針: 必要なら自分で ~eval-when~ を付けてもらう。
+
+~static~ な関数や変数の実装に、 lexical な binding を使っているの
+で、~let~ や ~labels~ が現われることが原因。
+
+~static~ な定義を ~gensym~ への global な定義にし、それの同義語を
+~symbol-macrolet~ や ~macrolet~ で定義するという手もあり、そうすると相
+当の部分を ~compile-file~ が食える toplevel form に持っていける。しかし、
+気軽に ~quote~ や ~function~ ができなくなりそうなので断念。
+
+ ~with-c-syntax~ では ~quote~ はしないと思うが、関数ポインタの
+代替として =function (#')= を使うことを想定している。そうなると、 ~macrolet~
+で張った同義語からは、元の関数が取れなくなってしまう。
+
+その不可解さと、 ~eval-when~ で囲う手間なら、不可解さを削るべきだろう。
