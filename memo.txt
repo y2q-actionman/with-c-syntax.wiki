@@ -1,0 +1,14 @@
+README に書くこと
+
+* Links
+** ネタ元
+- LispUser.net : 最高にキモい Lisp コードを書いてみよう with 100 行リーダーマクロ
+  - http://lispuser.net/memo/lisp/2006-03-30-23-58.html
+
+- 上記、見られない場合に WebArchive 版
+  - http://web.archive.org/web/20110909054759/http://lispuser.net/memo/lisp/2006-03-30-23-58.html
+
+** C コンパイラ
+- Vacietis
+  "a C compiler for Common Lisp systems."
+  https://github.com/vsedach/Vacietis
