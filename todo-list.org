@@ -4,20 +4,23 @@
 - asdf:test-system support
 
 * 優先度低
-- ~const~ への代入を警告
-- せめて宣言部分については型の確認をする。
 
-- a new with-c-syntax using 'Vacietis' as a background.
-
-- named-readtable??
-
-* たぶんやらない
+* たぶんやらない / 遠い未来に
+  
 - reader macro
   - Lisp 括弧は indent で・・?
 - setjmp / longjmp
   catch / throw で実装できる？？
   もしくは condition を使うか。
 - ~wchar_t~ -> Lisp char type?
+
+- type system
+  - ~const~ への代入を警告
+  - せめて宣言部分については型の確認をする。
+
+- named-readtable ?
+
+- a new with-c-syntax using 'Vacietis' as a background.
 
 * 要仕様化
 ** ~typedef~

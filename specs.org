@@ -88,3 +88,16 @@
 で張った同義語からは、元の関数が取れなくなってしまう。
 
 その不可解さと、 ~eval-when~ で囲う手間なら、不可解さを削るべきだろう。
+
+* static 関連
+暗黙のうちに、translation-unit == 一つの with-c-syntax form と想定して
+いた。そのため、以下の方針だった
+- extern :: package internal symbol.
+- static :: lexical in with-c-syntax form.
+だから、 static のサポートが大変だった。
+
+ただ、こういう考え方もある。
+- extern :: package external symbol.
+- static :: package internal symbol.
+static 関連のクソコードが大分減らせそう。勝手に export されると気持ち悪
+いので嫌だけれど、 option で制御すればいいのかも。
