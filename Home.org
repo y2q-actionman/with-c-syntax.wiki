@@ -2,9 +2,9 @@ Welcome to the with-c-syntax wiki!
 
 Currently, I puts my articles (in Japanese) about this library.
 
-- [[http://y2q-actionman.hatenablog.com/entry/cl_yacc_and_the_lexer_hack][CL-Yacc と C言語文法の微妙な関係]] (2018-12-24)
+- [[http://y2q-actionman.hatenablog.com/entry/cl_yacc_and_the_lexer_hack][CL-Yacc と C言語文法の微妙な関係]] / "A subtle problem between CL-Yacc and the C language syntax." (2018-12-24)
 
-- [[http://y2q-actionman.hatenablog.com/entry/update_about_wcs][ネタマクロ with-c-syntax の最近の更新]] (2018-12-09)
+- [[http://y2q-actionman.hatenablog.com/entry/update_about_wcs][ネタマクロ with-c-syntax の最近の更新]] / "Recent updates for =with-c-syntax=, a joke macro". (2018-12-09)
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/qiita-introduction][Qiita に投げた記事の草稿 機能紹介まで]] (2014-08-19)
 
