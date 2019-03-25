@@ -2,6 +2,7 @@
 
 * 優先度高
 
+- static variable が lexical な値に依存するのはおかしいので修正する。 https://stackoverflow.com/questions/9877051/why-cant-i-initialize-a-static-variable-with-a-non-literal-value https://www.geeksforgeeks.org/initialization-global-static-variables-c/
 - const サポート
 - 型名を declare に入れる機能。
 - 上をやるなら void* を特別扱い。
