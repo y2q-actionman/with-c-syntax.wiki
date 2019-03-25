@@ -76,7 +76,7 @@
 現状の方針: 必要なら自分で ~eval-when~ を付けてもらう。
 
 ~static~ な関数や変数の実装に、 lexical な binding を使っているの
-で、~let~ や ~labels~ が現われることが原因。
+で、 ~let~ や ~labels~ が現われることが原因。
 
 ~static~ な定義を ~gensym~ への global な定義にし、それの同義語を
 ~symbol-macrolet~ や ~macrolet~ で定義するという手もあり、そうすると相
@@ -84,7 +84,7 @@
 気軽に ~quote~ や ~function~ ができなくなりそうなので断念。
 
  ~with-c-syntax~ では ~quote~ はしないと思うが、関数ポインタの
-代替として =function (#')= を使うことを想定している。そうなると、 ~macrolet~
+代替として =function= (=#'=) を使うことを想定している。そうなると、 ~macrolet~
 で張った同義語からは、元の関数が取れなくなってしまう。
 
 その不可解さと、 ~eval-when~ で囲う手間なら、不可解さを削るべきだろう。
