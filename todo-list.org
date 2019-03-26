@@ -8,7 +8,6 @@
 
 * 優先度低
 
-- ~get-varargs~ の仕様を変える。 setf しにいくのはなんか変。
 - libc 再構成。外部からも使いやすく。
 - (定数系のプリプロセッサマクロは、定数値を持つシンボルに展開・・してはいけないが、もう少し使いやすくしたい）
 - symbol-plist にマクロを入れる？
@@ -67,6 +66,7 @@
 
 - named-readtable サポート
 - global variable と static variable が lexical な値に依存するのはおかしいので修正する。[[https://stackoverflow.com/questions/9877051/why-cant-i-initialize-a-static-variable-with-a-non-literal-value ][ref]] [[https://www.geeksforgeeks.org/initialization-global-static-variables-c/][ref]] ・・つもりだったが、拡張として入れてみた。定数にしか依存していない場合は toplevel form にする。そうでない場合、 lexical な値を拾う symbol を gensym し、それ経由で =defvar= / =defparameter= する。
+- ~get-varargs~ の仕様を変える。 setf しにいくのはなんか変。 -> 引数なしマクロ ~get-variadic-arguments~ にした。
 
 * DONE <2014-10-25 Sat>
 - asdf:test-system support
