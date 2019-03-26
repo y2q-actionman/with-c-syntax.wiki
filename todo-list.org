@@ -2,7 +2,6 @@
 
 * 優先度高
 
-- global variable と static variable が lexical な値に依存するのはおかしいので修正する。 [[https://stackoverflow.com/questions/9877051/why-cant-i-initialize-a-static-variable-with-a-non-literal-value ][ref]] [[https://www.geeksforgeeks.org/initialization-global-static-variables-c/][ref]]
 - const サポート
 - 型名を declare に入れる機能。
 - 上をやるなら void* を特別扱い。
@@ -10,7 +9,6 @@
 * 優先度低
 
 - ~get-varargs~ の仕様を変える。 setf しにいくのはなんか変。
-- special に並べるものを減らす。
 - libc 再構成。外部からも使いやすく。
 - (定数系のプリプロセッサマクロは、定数値を持つシンボルに展開・・してはいけないが、もう少し使いやすくしたい）
 - symbol-plist にマクロを入れる？
@@ -28,8 +26,6 @@
 - type system
   - ~const~ への代入を警告
   - せめて宣言部分については型の確認をする。
-
-- named-readtable ?
 
 - a new with-c-syntax using 'Vacietis' as a background.
 
@@ -53,7 +49,7 @@
 
 ** reader macro
 - 各仕様
-- ある程度酷くなると、 slime が混乱する問題。 
+- +ある程度酷くなると、 slime が混乱する問題。+ -> named-readtables 対応で解決。
 - read case
 
 ** enum を symbol-macro にすると、 symbol が使えなくなる。
@@ -64,6 +60,13 @@
    ~__lisp_type~
 
 ** toplevel entry point
+
+* DONE <2019-3-27 Wed>
+
+いろいろまとめて
+
+- named-readtable サポート
+- global variable と static variable が lexical な値に依存するのはおかしいので修正する。[[https://stackoverflow.com/questions/9877051/why-cant-i-initialize-a-static-variable-with-a-non-literal-value ][ref]] [[https://www.geeksforgeeks.org/initialization-global-static-variables-c/][ref]] ・・つもりだったが、拡張として入れてみた。定数にしか依存していない場合は toplevel form にする。そうでない場合、 lexical な値を拾う symbol を gensym し、それ経由で =defvar= / =defparameter= する。
 
 * DONE <2014-10-25 Sat>
 - asdf:test-system support
