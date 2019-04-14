@@ -69,6 +69,7 @@ trivial-signal なんてのもあるが、（名前に反して）SBCL / CCL 専
 # string.h
 
 半分くらい実装した。
+
 文字を切り詰めるとき、複製するのではなく、 displaced array を使う実装になっている。
 どっちがいいかは難しい。（スイッチを足す？？）
 pseudo-pointer は使っていない。 libc 単品でも使えたら嬉しいかもしれないので。
@@ -80,6 +81,7 @@ https://en.wikipedia.org/wiki/C_date_and_time_functions
 
 - unix time と universal time の epoch の差をどうするか。 C規格では定められていないので適当でいいかも。
 - strftime は Allegro にはあるがどうなのか
+- asctime群は　local-time にそのものズバリがある。 https://github.com/dlowe-net/local-time/blob/371f711cdead11b753a54f8601f6d88b4fb42aba/src/local-time.lisp#L153
 - clock は get-internal-run-time
 
 
