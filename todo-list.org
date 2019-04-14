@@ -60,6 +60,11 @@
 
 ** toplevel entry point
 
+* DONE <2019-4-10 Wed>
+
+=NULL= ポインタは =CL:NIL= に評価されるようにした。
+https://github.com/y2q-actionman/with-c-syntax/commit/df201885a01a5a5d79b55b86d0f2c6c026e0e250
+
 * DONE <2019-3-27 Wed>
 
 いろいろまとめて
