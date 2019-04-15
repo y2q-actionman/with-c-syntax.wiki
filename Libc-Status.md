@@ -58,6 +58,12 @@ trivial-signal なんてのもあるが、（名前に反して）SBCL / CCL 専
 
 他、 printf, scanf, tmpfile, tmpnam とか・・
 
+scanf はこれら
+
+- http://webcache.googleusercontent.com/search?q=cache:b8hPU2OZy-IJ:jcsu.jesus.cam.ac.uk/~csr21/format-setf.lisp+&cd=1&hl=ja&ct=clnk&gl=jp
+- https://lispnews.wordpress.com/2015/09/18/introducing-scanf-in-common-lisp/
+- https://stackoverflow.com/questions/3401156/what-is-the-use-of-the-n-format-specifier-in-c
+
 # stdlib.h
 
 - exit は https://www.cliki.net/Portable%20Exit
