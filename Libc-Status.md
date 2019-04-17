@@ -6,12 +6,12 @@ freestanding 環境に必要。これは優先的に用意した。
 
 # assert.h
 
-未実装。どういう風に Lisp と対応づけるか難しい。
-こうほ：
-- 変数 NDEBUG が T か nil か
-- 変数 NDEBUG が 1 か 0 か
-- 変数 NDEBUG が boundp か否か
-- with-c-syntax のプリプロセッサマクロを書かせる。
+実装した。マクロ展開時に、変数 `NDEBUG` を見て：
+
+- 変数 `NDEBUG`が bound かつ真ならば、中身を捨てて `(values)` に展開。
+- さもなくば、 `CL:ASSERT` の式に展開。
+
+マクロ展開時に見るという都合上、 `compiler-let` が必要になってしまった・・
 
 # ctype.h
 
