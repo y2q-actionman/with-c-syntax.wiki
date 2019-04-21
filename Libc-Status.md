@@ -74,11 +74,17 @@ scanf はこれら
 
 # string.h
 
+## 2019-04-13
+
 半分くらい実装した。
 
 文字を切り詰めるとき、複製するのではなく、 displaced array を使う実装になっている。
 どっちがいいかは難しい。（スイッチを足す？？）
 pseudo-pointer は使っていない。 libc 単品でも使えたら嬉しいかもしれないので。
+
+## 2019-04-22
+
+strerror, strxfrm, strcoll 以外実装した。
 
 # time.h
 
