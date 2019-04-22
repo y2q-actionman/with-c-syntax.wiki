@@ -1,6 +1,6 @@
 Libc の実装状況を書く。 とりあえず ISO C90 限定。
 
-# float.h, isi646.h, limits.h, stdarg.h, stddef.h
+# float.h, iso646.h, limits.h, stdarg.h, stddef.h
 
 freestanding 環境に必要。これは優先的に用意した。
 
