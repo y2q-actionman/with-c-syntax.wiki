@@ -1,5 +1,20 @@
 Libc の実装状況を書く。 とりあえず ISO C90 限定。
 
+# summary
+
+- [X] float.h, iso646.h, limits.h, stdarg.h, stddef.h
+- [X] assert.h
+- [X] ctype.h ; C locale のみ
+- [ ] errno.h
+- [ ] locale.h
+- [ ] math.h
+- [ ] setjmp.h
+- [ ] signal.h
+- [ ] stdio.h
+- [ ] stdlib.h
+- [ ] string.h ; C locale のみ。 strerror, strxfrm, strcoll 以外実装した。
+- [ ] time.h
+
 # float.h, iso646.h, limits.h, stdarg.h, stddef.h
 
 freestanding 環境に必要。これは優先的に用意した。
