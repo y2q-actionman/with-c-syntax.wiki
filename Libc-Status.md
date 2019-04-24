@@ -122,3 +122,6 @@ libc intern は、
 に限定する必要がありそう。
 
 定数は `+...+` で書いて、 `+` なしで intern する手もある。
+
+fenv はたぶん　rounding mode 以外は実装できる。
+https://lispcookbook.github.io/cl-cookbook/numbers.html#floating-point-errors
