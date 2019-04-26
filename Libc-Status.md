@@ -5,7 +5,7 @@ Libc の実装状況を書く。 とりあえず ISO C90 限定。
 - [X] float.h, iso646.h, limits.h, stdarg.h, stddef.h
 - [X] assert.h
 - [X] ctype.h ; C locale のみ
-- [ ] errno.h
+- [X] errno.h
 - [ ] locale.h
 - [ ] math.h
 - [ ] setjmp.h
@@ -35,9 +35,7 @@ C Locale についてだけ、実装済み。
 
 # errno.h
 
-未実装。
-標準C で必要なのは、数学関数からの EDOM, ERANGE （と、ワイド文字からの EILSEQ ）だけなので、まあ勝手に実装してもいいのかも。
-osicat (https://github.com/osicat/osicat) とかで拾えるOSの値と合わせるかどうかという点がある、のかも。
+[osicat](https://github.com/osicat/osicat) の condition 名たる symbol を持つという実装にしてみた。
 
 # locale.h
 
