@@ -1,5 +1,9 @@
 Welcome to the with-c-syntax wiki!
 
+* Looking expansion
+
+See [[https://github.com/y2q-actionman/with-c-syntax/wiki/Looking-expansion]].
+
 * Implementation notes
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/Libc-Status][libc implementation status]]
