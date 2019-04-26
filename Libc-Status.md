@@ -59,6 +59,7 @@ C Locale についてだけ、実装済み。
 
 未実装。これも難しい。
 今考えているのは、 with-c-syntax を囲う handler-bind を出してしまうことだが、 toplevel form としてのコンパイルができなくなるので微妙。
+`*debugger-hook*` に引っ掛けるのが良いかも。
 
 trivial-signal なんてのもあるが、（名前に反して）SBCL / CCL 専用に見えるし、まあOSと結びつける必要もなかろうと思う。
 
