@@ -1,7 +1,7 @@
 Looking how to be expanded within `#{` and `}#`.
 (Examples in this page is based on 2019-04-26 version. Expansion results may be changed.)
 
-* In REPL
+# In REPL
 
 1. quote it;
 
@@ -38,7 +38,7 @@ CL-USER> (macroexpand *)
 T
 ```
 
-* In *SLIME*
+# In *SLIME*
 
 I often wraps it in `with-c-syntax` itself.
 
