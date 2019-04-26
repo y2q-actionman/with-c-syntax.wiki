@@ -4,10 +4,10 @@ Welcome to the with-c-syntax wiki!
 
 See [[https://github.com/y2q-actionman/with-c-syntax/wiki/Looking-expansion]].
 
-* Implementation notes
+* Implementation notes (Japanese)
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/Libc-Status][libc implementation status]]
-- [[https://github.com/y2q-actionman/with-c-syntax/wiki/specs][some specifications (Japanese)]]
+- [[https://github.com/y2q-actionman/with-c-syntax/wiki/specs][some specifications]]
 - Personal todo lists [[https://github.com/y2q-actionman/with-c-syntax/wiki/todo-list][1]] [[https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo][2]]
 
 * Articles
