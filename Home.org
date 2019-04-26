@@ -1,5 +1,13 @@
 Welcome to the with-c-syntax wiki!
 
+* Implementation notes
+
+- [[https://github.com/y2q-actionman/with-c-syntax/wiki/Libc-Status][libc implementation status]]
+- [[https://github.com/y2q-actionman/with-c-syntax/wiki/specs][some specifications (Japanese)]]
+- Personal todo lists [[https://github.com/y2q-actionman/with-c-syntax/wiki/todo-list][1]] [[https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo][2]]
+
+* Articles
+
 Currently, I puts my articles (in Japanese) about this library.
 
 - [[http://y2q-actionman.hatenablog.com/entry/cl_yacc_and_the_lexer_hack][CL-Yacc と C言語文法の微妙な関係]] / "A subtle problem between CL-Yacc and the C language syntax." (2018-12-24)
