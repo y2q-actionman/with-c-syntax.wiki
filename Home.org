@@ -4,7 +4,9 @@ Welcome to the with-c-syntax wiki!
 
 See [[https://github.com/y2q-actionman/with-c-syntax/wiki/Looking-expansion]].
 
-* Implementation notes (Japanese)
+* Implementation notes
+
+All of them are in Japanese.
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/Libc-Status][libc implementation status]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/specs][some specifications]]
