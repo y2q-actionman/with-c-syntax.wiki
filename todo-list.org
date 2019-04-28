@@ -31,6 +31,8 @@
 - struct from defclass to defstruct
   for malloc()
 
+- Issue #4 の件 compound literal (https://en.cppreference.com/w/c/language/compound_literal) と被るのは少し微妙よね。
+
 * 要仕様化
 ** ~typedef~
 - ~typedef~ 名にしたシンボルは、変数名としては使えなくなる。
