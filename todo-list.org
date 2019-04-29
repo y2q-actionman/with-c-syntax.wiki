@@ -2,15 +2,23 @@
 
 * 優先度高
 
-- const サポート
-- 型名を declare に入れる機能。
-- 上をやるなら void* を特別扱い。
+- binding を =serapeum:nest= を使ってやる。
+- struct を =defclass= にする。独自型はやはり面倒。 =offsetof= も mop slot の順番でいいでしょ。
+- 複文 nest の scope 問題を直す。
+
+- preprocessor macro を消したい。 -- =va_arg= だけが現時点の問題。あと内部シンボルは '__' にしないと。
+- reader macro の read case の整理。 （意外と =*with-c-syntax-reader-case*= 変数で指定する機能は便利だった）
+
 
 * 優先度低
 
+- const サポート ; かなり難しい。 =nest= 対応しないと書きにくい。
+- 型名を declare に入れる機能。
+- typedef は =deftype= にならないのか。
+
 - libc 再構成。外部からも使いやすく。
 - (定数系のプリプロセッサマクロは、定数値を持つシンボルに展開・・してはいけないが、もう少し使いやすくしたい）
-- symbol-plist にマクロを入れる？
+- symbol-plist にマクロを入れる？ ; ちょっと始めた。
 - 「配列参照は簡潔になるかも？」は書いてよさそう。
 
 * たぶんやらない / 遠い未来に
@@ -28,8 +36,7 @@
 
 - a new with-c-syntax using 'Vacietis' as a background.
 
-- struct from defclass to defstruct
-  for malloc()
+- +struct from defclass to defstruct+ defclass にしたいので変更する。
 
 - Issue #4 の件 compound literal (https://en.cppreference.com/w/c/language/compound_literal) と被るのは少し微妙よね。
 
@@ -41,17 +48,9 @@
 - 同じ原因で、同じ名前に ~typedef~ することが出来ない。
   どうしよう。妥当な制限か？？
 
-** 各所の展開が、「寄せ」られる。
-- Statement 展開
-  宣言が、全部上に寄せられる。
+** +各所の展開が、「寄せ」られる。+
 
-- Toplevel 展開
-  (stub)
-
-** reader macro
-- 各仕様
-- +ある程度酷くなると、 slime が混乱する問題。+ -> named-readtables 対応で解決。
-- read case
+これ、バグだと思うので直す。
 
 ** enum を symbol-macro にすると、 symbol が使えなくなる。
   enumconst を一度定義すると、後はどこで出てもエラーになる。
@@ -61,6 +60,11 @@
    ~__lisp_type~
 
 ** toplevel entry point
+
+* DONE <2019-4-29 Mon> いつ入れたか忘れたのを並べる
+
+- =void*= を特別扱い。 :: いつ入れたか忘れた。
+- reader macro :: 仕様は docstring に書いた。 =named-readtables= 対応もした。
 
 * DONE <2019-4-10 Wed>
 
