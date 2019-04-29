@@ -87,7 +87,7 @@ scanf はこれら
 - atexit は https://github.com/ailisp/exit-hooks
 - malloc は make-array
 - system と exit は trivial-shell
-- 数値読み込みは parse-number
+- 数値読み込みは parse-number か parse-float
 
 まあ環境依存ツールの塊になるのは目に見えている
 
