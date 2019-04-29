@@ -7,7 +7,7 @@ Libc の実装状況を書く。 とりあえず ISO C90 限定。
 - [X] ctype.h ; C locale のみ
 - [X] errno.h
 - [ ] locale.h
-- [ ] math.h
+- [ ] math.h ; 一応作成
 - [ ] setjmp.h
 - [ ] signal.h
 - [ ] stdio.h
@@ -49,7 +49,9 @@ C Locale についてだけ、実装済み。
 
 # math.h
 
-未実装。まあ写していけば実装できるとは思う。
+C90 関数は実装した。
+C99 関数は、浮動小数の細かい点を操る関数がないので、いくつか実装できない。
+また、テストが不完全。 arithmetic-error を拾えばいいはずなのだが、SBCL で作っていて、何かの拍子で全部 quite NaN になってエラーが上がらなくなったりした。やはり <fenv.h> 相当が必要だ。
 
 # setjmp.h
 
