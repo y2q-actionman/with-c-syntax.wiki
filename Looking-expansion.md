@@ -1,4 +1,5 @@
-Looking how to be expanded within `#{` and `}#`.
+Let's look how to be expanded within `#{` and `}#`.
+
 (Examples in this page is based on 2019-04-26 version. Expansion results may be changed.)
 
 # In REPL
