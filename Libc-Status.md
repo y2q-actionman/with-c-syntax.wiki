@@ -86,6 +86,7 @@ scanf はこれら
 - exit は https://www.cliki.net/Portable%20Exit
 - atexit は https://github.com/ailisp/exit-hooks
 - malloc は make-array
+- system と exit は trivial-shell
 
 まあ環境依存ツールの塊になるのは目に見えている
 
