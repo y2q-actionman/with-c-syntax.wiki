@@ -88,6 +88,7 @@ scanf はこれら
 - malloc は make-array
 - system と exit は trivial-shell
 - 数値読み込みは parse-number か parse-float
+- random 系はAPIが違う。RAND_MAXを変数にしてしまおうか。
 
 まあ環境依存ツールの塊になるのは目に見えている
 
