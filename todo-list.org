@@ -10,6 +10,7 @@
 - reader macro の read case の整理。 （意外と =*with-c-syntax-reader-case*= 変数で指定する機能は便利だった）
 - プロトタイプ宣言の =(void)= がうまく扱えない。 void 型変数を省略した扱いになるが、それは C では間違い。逆に =()= は C++ っぽく引数なしと判断される。
 
+- static 変数を load-time-value で扱う。 [[reddit による][https://www.reddit.com/r/lisp/comments/bjfi3j/cstyle_static_variables_in_common_lisp/]]
 
 * 優先度低
 
