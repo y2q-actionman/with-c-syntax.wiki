@@ -8,6 +8,7 @@
 
 - preprocessor macro を消したい。 -- =va_arg= だけが現時点の問題。あと内部シンボルは '__' にしないと。
 - reader macro の read case の整理。 （意外と =*with-c-syntax-reader-case*= 変数で指定する機能は便利だった）
+- プロトタイプ宣言の =(void)= がうまく扱えない。 void 型変数を省略した扱いになるが、それは C では間違い。逆に =()= は C++ っぽく引数なしと判断される。
 
 
 * 優先度低
