@@ -10,7 +10,10 @@ All of them are in Japanese.
 
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/Libc-Status][libc implementation status]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/specs][some specifications]]
-- Personal todo lists [[https://github.com/y2q-actionman/with-c-syntax/wiki/todo-list][1]] [[https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo][2]]
+
+** Personal todo lists
+- [[https://github.com/y2q-actionman/with-c-syntax/wiki/todo-list][known bugs and TODO Lists]]
+- [[https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo][memo about CPP]]
 
 * Articles
 
