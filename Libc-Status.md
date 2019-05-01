@@ -89,6 +89,7 @@ scanf はこれら
 - system と exit は trivial-shell
 - 数値読み込みは parse-number か parse-float
 - random 系はAPIが違う。RAND_MAXを変数にしてしまおうか。
+- tmpfile は osicat の with-temporary-file を使う
 
 まあ環境依存ツールの塊になるのは目に見えている
 
