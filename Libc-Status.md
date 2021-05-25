@@ -89,7 +89,7 @@ scanf はこれら
 - system と exit は trivial-shell
 - 数値読み込みは parse-number か parse-float
 - random 系はAPIが違う。RAND_MAXを変数にしてしまおうか。
-- tmpfile は osicat の with-temporary-file を使う
+- tmpfile は +osicat の with-temporary-file を使う+ -> `user-homedir-pathname` 直下に `(open (gensym) :if-exists :error)` で作って `O_EXCL` 担保すれば大丈夫なんじゃないかな・・。
 
 まあ環境依存ツールの塊になるのは目に見えている
 
