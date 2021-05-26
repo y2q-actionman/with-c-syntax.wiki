@@ -12,15 +12,15 @@ Libc の実装状況を書く。 とりあえず ISO C90 限定。
 - [ ] signal.h
 - [ ] stdio.h
 - [ ] stdlib.h
-- [ ] string.h ; C locale のみ。 strerror, strxfrm, strcoll 以外実装した。
+- [X] string.h ; C locale のみ。 strerror, strxfrm, strcoll 以外実装した。
 - [ ] time.h
 
-# float.h, iso646.h, limits.h, stdarg.h, stddef.h
+# 🗹 float.h, iso646.h, limits.h, stdarg.h, stddef.h
 
 freestanding 環境に必要。これは優先的に用意した。
 ffi で掴んだ値と比べるテストを入れてもいいかも
 
-# assert.h
+# 🗹 assert.h
 
 実装した。マクロ展開時に、変数 `NDEBUG` を見て：
 
@@ -29,15 +29,15 @@ ffi で掴んだ値と比べるテストを入れてもいいかも
 
 マクロ展開時に見るという都合上、 `compiler-let` が必要になってしまった・・
 
-# ctype.h
+# 🗹 ctype.h
 
 C Locale についてだけ、実装済み。
 
-# errno.h
+# 🗹 errno.h
 
 [osicat](https://github.com/osicat/osicat) の condition 名たる symbol を持つという実装にしてみた。
 
-# locale.h
+# ☐ locale.h
 
 未実装。 cl-l10n (https://common-lisp.net/project/cl-l10n/docs/cl-l10n.html) を使うことになりそう。
 
@@ -47,13 +47,13 @@ C Locale についてだけ、実装済み。
 - cl-i18n :: gettext もどき、らしいが 404 で見つからない。gettext の port は https://github.com/rotatef/gettext がある。
 - cl-locale :: gettext みたいなもの・・らしいが、全く違うインターフェースになっており、意図がよくわからない。
 
-# math.h
+# ☐ math.h
 
 C90 関数は実装した。
 C99 関数は、浮動小数の細かい点を操る関数がないので、いくつか実装できない。
 また、テストが不完全。 arithmetic-error を拾えばいいはずなのだが、SBCL で作っていて、何かの拍子で全部 quite NaN になってエラーが上がらなくなったりした。やはり <fenv.h> 相当が必要だ。
 
-# setjmp.h
+# ☐ setjmp.h
 
 未実装。これは大変。 cl-cont を使うか、 throw / catch で頑張るか。
 こんな感じか
@@ -86,7 +86,7 @@ a
            (return (apply #'values vals))))))
 ```
 
-# signal.h
+# ☐ signal.h
 
 未実装。これも難しい。
 今考えているのは、 with-c-syntax を囲う handler-bind を出してしまうことだが、 toplevel form としてのコンパイルができなくなるので微妙。
@@ -94,7 +94,7 @@ a
 
 trivial-signal なんてのもあるが、（名前に反して）SBCL / CCL 専用に見えるし、まあOSと結びつける必要もなかろうと思う。
 
-# stdio.h
+# ☐ stdio.h
 
 未実装。
 
@@ -110,7 +110,7 @@ scanf はこれら
 - https://lispnews.wordpress.com/2015/09/18/introducing-scanf-in-common-lisp/
 - https://stackoverflow.com/questions/3401156/what-is-the-use-of-the-n-format-specifier-in-c
 
-# stdlib.h
+# ☐ stdlib.h
 
 - exit は https://www.cliki.net/Portable%20Exit
 - atexit は https://github.com/ailisp/exit-hooks
@@ -122,7 +122,7 @@ scanf はこれら
 
 まあ環境依存ツールの塊になるのは目に見えている
 
-# string.h
+# 🗹 string.h
 
 ## 2019-04-13
 
@@ -136,7 +136,7 @@ pseudo-pointer は使っていない。 libc 単品でも使えたら嬉しい�
 
 strerror, strxfrm, strcoll 以外実装した。
 
-# time.h
+# ☐ time.h
 
 未実装。
 https://en.wikipedia.org/wiki/C_date_and_time_functions
