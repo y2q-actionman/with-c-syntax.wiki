@@ -56,6 +56,35 @@ C99 関数は、浮動小数の細かい点を操る関数がないので、い�
 # setjmp.h
 
 未実装。これは大変。 cl-cont を使うか、 throw / catch で頑張るか。
+こんな感じか
+```
+x
+y
+setjmp ()
+z
+longjmp ()
+a
+
+;; ->
+
+(block nil
+  (tagbody
+   x
+   y
+   (setf jmp-buf 'some-gensym)
+   :setjmp-restart
+     (let ((vals
+             (multiple-value-list
+              (catch 'jmp-tag-gensym
+                (progn
+                  z
+                  (throw 'jmp-tag-gensym 'some-gensym) ; longjmp
+                  a
+                  )))))
+       (if (eq (first vals) 'some-gensym)
+           (go :setjmp-restart)
+           (return (apply #'values vals))))))
+```
 
 # signal.h
 
