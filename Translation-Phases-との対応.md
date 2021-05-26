@@ -34,6 +34,12 @@ https://en.cppreference.com/w/c/language/translation_phases とどれを対応�
 プリプロセスの一部として行っている。
 しかし、マクロの展開結果も結合しないといけないので、今の実装は間違っている・・
 
+## 追加処理
+
+- C keyword の intern
+- +Libc の intern+ これは `#include` で代替されるべき
+- typedef 専用 hack
+
 # cl-yacc での展開
 
 ## Phase 7 : compilation
