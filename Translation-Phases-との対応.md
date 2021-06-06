@@ -4,15 +4,30 @@ https://en.cppreference.com/w/c/language/translation_phases とどれを対応�
 
 現状のCPPはこちらにある: https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo
 
-# リーダーマクロ `#{ }#`
+# `physical-source-input-stream`
+
+[このcommit](https://github.com/y2q-actionman/with-c-syntax/commit/a185ab716e2a4edc52a2a4c49113ce7ce737df32) で導入した。
+以下の二つを `read-char` で透過的に行う。
+なぜ gray stream にしたかは以下に書く。
 
 ## Phase 1 : Trigraph の除去
 
-現状はなし。やるならここ。
+`???=` のような文字列が問題で、これは最初の ? を残して `?#` に変換されないといけない。
+2文字の先読みが必要と思うが、 `unread-char` を２回呼ぶのも、 `peek-char` 後に `unread-char` するのも unspecified になってしまう。
+このバッファリングを行うために gray stream を使いたくなった。
 
 ## Phase 2 : Backslash による行連結
 
-現状はなし。やるならここ。
+`\` をリーダマクロで発見して次の文字を見て、というのでは全然だめ。
+`\\\n` の前のトークンと結合しなければならず、 リーダマクロで文字を引っ掛けても「直前に読んだトークン」に触れる手段はない。
+
+当初、ソースにあらかじめ phase1, phase2 だけを適用し、 phase 3 は Lisp リーダを使おうと考えたが、 backquote で Lisp 文法に戻せるようにしてたのが問題に。
+Lisp 文法の中ではこれらの変換を抑制したい、 どちらかの文法のコメント中は `}#` や backquote を抑制したい、と考えてしまう。（実際 test はそれを前提にしていた。）
+すると、各時点での文法を追跡してコメントの文法を把握しなければならない。つまり結局 phase1,2,3 を同時に処理しないといけなかった。
+
+Lisp リーダをできる限り使い回すためには、 gray stream で phase1, phase2 を `read-char` に押し込めることが必要だった。
+
+# リーダーマクロ `#{ }#`
 
 ## Phase 3 : Preprocessor token への分割
 
