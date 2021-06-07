@@ -51,9 +51,21 @@ Lisp リーダをできる限り使い回すためには、 gray stream で phas
 
 ## 追加処理
 
-- C keyword の intern
-- +Libc の intern+ これは `#include` で代替されるべき
-- typedef 専用 hack
+- C keyword の intern. lexer がやれという話でもあるが、下記 typedef hack のためには仕方ないか。
+- (Libc の intern) 削除済。 これは `#include` で代替されるべき
+- typedef 専用 hack. これは lexer の前でないといけないのでここでしかできない。
+
+### 2021-6-8 現在不足している keyword と punctuator.
+
+```
+-   #:|auto| #:|register| #:|static| #:|extern| #:|typedef|
+-   #:|void| #:|char| #:|short| #:|int| #:|long|
++   #:|auto| #:|register| #:|static| #:|extern| #:|typedef| ; TODO: inline, restrict
++   #:|void| #:|char| #:|short| #:|int| #:|long| ; TODO: _Bool, _Imaginary, _Complex
+ 
++;; ;; Preprocessing punctuators
++;; #:|#| #:|##| #:|<:| #:|:>| #:<% #:%> #:|%:| #:|%:%:|
+```
 
 # cl-yacc での展開
 
