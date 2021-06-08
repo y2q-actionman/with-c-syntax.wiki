@@ -49,6 +49,8 @@ Lisp リーダをできる限り使い回すためには、 gray stream で phas
 プリプロセスの一部として行っている。
 しかし、マクロの展開結果も結合しないといけないので、今の実装は間違っている・・
 
+[このcommit](https://github.com/y2q-actionman/with-c-syntax/commit/c7a9c5d704706f5156c64387e50be70b33f20827#diff-4d2b8939b9b92246f18ccf8b9a75bc29ac3bd940645f97b1271f2d288ed77c7aR297-R300) で多分修正ずみ。
+
 ## 追加処理
 
 - C keyword の intern. lexer がやれという話でもあるが、下記 typedef hack のためには仕方ないか。
