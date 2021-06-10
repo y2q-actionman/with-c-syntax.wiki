@@ -40,6 +40,7 @@ C Locale についてだけ、実装済み。
 # ☐ locale.h
 
 未実装。 cl-l10n (https://common-lisp.net/project/cl-l10n/docs/cl-l10n.html) を使うことになりそう。
+CLDR http://cldr.unicode.org/ とか使うんですかね・・
 
 ところで、 locale 周りで検索すると色々出てくるのだが、名前から中身が連想しにくくて困る。
 
