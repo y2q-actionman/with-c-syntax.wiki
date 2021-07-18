@@ -2,8 +2,6 @@ https://en.cppreference.com/w/c/language/translation_phases とどれを対応�
 
 現在 (2021-5-26) は下記のようになっていないが、こうなるように修正したい。
 
-現状のCPPはこちらにある: https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo
-
 # `physical-source-input-stream`
 
 [このcommit](https://github.com/y2q-actionman/with-c-syntax/commit/a185ab716e2a4edc52a2a4c49113ce7ce737df32) で導入した。
@@ -32,13 +30,13 @@ Lisp リーダをできる限り使い回すためには、 gray stream で phas
 ## Phase 3 : Preprocessor token への分割
 
 現状は reader macro で行っている。
-数値は pp-number で留めないといけない気もするが、どうしようかな。
+一部の数値 (`0x` 表記と、 Reader Level 2 の数値) は pp-number で留められる。
 
 # `preprocessor` 関数
 
 ## Phase 4 : Preprocessor 処理
 
-一応プリプロセスはある。しかし directive に全く対応していない。
+preprocess ブランチで実装中。
 
 ## Phase 5 : 文字セットの変換
 
@@ -47,35 +45,28 @@ Lisp リーダをできる限り使い回すためには、 gray stream で phas
 ## Phase 6 : string literal の結合
 
 プリプロセスの一部として行っている。
-しかし、マクロの展開結果も結合しないといけないので、今の実装は間違っている・・
-
-[このcommit](https://github.com/y2q-actionman/with-c-syntax/commit/c7a9c5d704706f5156c64387e50be70b33f20827#diff-4d2b8939b9b92246f18ccf8b9a75bc29ac3bd940645f97b1271f2d288ed77c7aR297-R300) で多分修正ずみ。
 
 ## 追加処理
 
-- C keyword の intern. lexer がやれという話でもあるが、下記 typedef hack のためには仕方ないか。
+- C keyword の intern. readtable-case 関連処理のためにここで行なっている。
 - (Libc の intern) 削除済。 これは `#include` で代替されるべき
-- typedef 専用 hack. これは lexer の前でないといけないのでここでしかできない。
 
-### 2021-6-8 現在不足している keyword と punctuator.
+## 既知の問題 (2021/7/18 時点)
 
-```
--   #:|auto| #:|register| #:|static| #:|extern| #:|typedef|
--   #:|void| #:|char| #:|short| #:|int| #:|long|
-+   #:|auto| #:|register| #:|static| #:|extern| #:|typedef| ; TODO: inline, restrict
-+   #:|void| #:|char| #:|short| #:|int| #:|long| ; TODO: _Bool, _Imaginary, _Complex
- 
-+;; ;; Preprocessing punctuators
-+;; #:|#| #:|##| #:|<:| #:|:>| #:<% #:%> #:|%:| #:|%:%:|
-```
+- backslash による escape を保存できない。 Lisp リーダは特に escape されるべきではない文字に backslash がついていてもよく、単純に backslash が無くなってしまう。この仕様が、 C99仕様 「6.10.3.5 Scope of macro definitions」の Example 4 の `str(: @\n)` の箇所と競合する。
+- `#include` 元と先とで readtable-case が違う場合の処理が上手くいってない。[この無理矢理な commit](https://github.com/y2q-actionman/with-c-syntax/commit/0278cc68d5af571150d774b3132ffa7cb1af76a0#diff-84adfdd8e8e8ba8c51f1cc50f54284d3a8440c2bb6552f2902c0edcc433889d3R588) に問題が現れている。
 
 # cl-yacc での展開
 
 ## Phase 7 : compilation
 
-がんばる。
-pp-number の展開はここで行った方がよさそう。 lexer に持ち込むか。
+### lexer
 
+pp-number の Lisp 数値への変換と、 typedef hack も行う。
+
+### compiler
+
+がんばる。
 
 # やらない
 
