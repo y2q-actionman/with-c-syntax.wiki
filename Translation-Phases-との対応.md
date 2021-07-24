@@ -38,6 +38,13 @@ Lisp リーダをできる限り使い回すためには、 gray stream で phas
 
 preprocess ブランチで実装中。
 
+### memo
+
+`#include` するファイルの発見を `asdf:system-relative-pathname` でやろうとすると、なぜか Github Actions ではコケる。
+`asdf:find-component` なら大丈夫。
+
+[この commit で対応](https://github.com/y2q-actionman/with-c-syntax/commit/e46748b2ab29ed37abaa066c134d2547aaf96251#diff-4d2b8939b9b92246f18ccf8b9a75bc29ac3bd940645f97b1271f2d288ed77c7aL12)
+
 ## Phase 5 : 文字セットの変換
 
 やる必要があるのかな？
