@@ -12,6 +12,7 @@ All of them are in Japanese.
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/specs][some specifications]]
 
 ** Personal todo lists
+- [[https://github.com/y2q-actionman/with-c-syntax/wiki/2022-08-18-TODO-List][2022-08-18 TODO List]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/todo-list][known bugs and TODO Lists]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/Translation-Phases-%E3%81%A8%E3%81%AE%E5%AF%BE%E5%BF%9C][Translation Phases との対応]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo][memo about CPP]] (at 2019/4/19)
