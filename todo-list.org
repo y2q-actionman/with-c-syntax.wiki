@@ -2,45 +2,45 @@
 
 * 優先度高
 
-- binding を =serapeum:nest= を使ってやる。
-- struct を =defclass= にする。独自型はやはり面倒。 =offsetof= も mop slot の順番でいいでしょ。
-- 複文 nest の scope 問題を直す。
+- [X] binding を =serapeum:nest= を使ってやる。 → [2022-10-10] なんかそうなった。
+- [ ] struct を =defclass= にする。独自型はやはり面倒。 =offsetof= も mop slot の順番でいいでしょ。
+- [ ] 複文 nest の scope 問題を直す。
 
-- preprocessor macro を消したい。 -- =va_arg= だけが現時点の問題。あと内部シンボルは '__' にしないと。
-- reader macro の read case の整理。 （意外と =*with-c-syntax-reader-case*= 変数で指定する機能は便利だった）
-- プロトタイプ宣言の =(void)= がうまく扱えない。 void 型変数を省略した扱いになるが、それは C では間違い。逆に =()= は C++ っぽく引数なしと判断される。
+- [X] +preprocessor macro を消したい。 -- =va_arg= だけが現時点の問題。あと内部シンボルは '__' にしないと。+ → [2022-10-10] プリプロセッサは昨年完全に再実装したのでもはや問題ない。
+- [ ] reader macro の read case の整理。 （意外と =*with-c-syntax-reader-case*= 変数で指定する機能は便利だった）
+- [X] プロトタイプ宣言の =(void)= がうまく扱えない。 void 型変数を省略した扱いになるが、それは C では間違い。逆に =()= は C++ っぽく引数なしと判断される。 → [2022-10-10] 修正。
 
-- static 変数を load-time-value で扱う。 [[https://www.reddit.com/r/lisp/comments/bjfi3j/cstyle_static_variables_in_common_lisp/][reddit による]]
+- [X] static 変数を load-time-value で扱う。 [[https://www.reddit.com/r/lisp/comments/bjfi3j/cstyle_static_variables_in_common_lisp/][reddit による]] → [2022-10-10] 実装。
 
 * 優先度低
 
-- const サポート ; かなり難しい。 =nest= 対応しないと書きにくい。
-- 型名を declare に入れる機能。
-- typedef は =deftype= にならないのか。
+- [ ] const サポート ; かなり難しい。 =nest= 対応しないと書きにくい。
+- [X] +型名を declare に入れる機能。+ → [2022-10-10] ~declare~ に型を足す実装完成。
+- [ ] typedef は =deftype= にならないのか。
 
-- libc 再構成。外部からも使いやすく。
-- (定数系のプリプロセッサマクロは、定数値を持つシンボルに展開・・してはいけないが、もう少し使いやすくしたい）
-- symbol-plist にマクロを入れる？ ; ちょっと始めた。
-- 「配列参照は簡潔になるかも？」は書いてよさそう。
+- [ ] libc 再構成。外部からも使いやすく。
+- [ ] (定数系のプリプロセッサマクロは、定数値を持つシンボルに展開・・してはいけないが、もう少し使いやすくしたい）
+- [ ] symbol-plist にマクロを入れる？ ; ちょっと始めた。
+- [ ] 「配列参照は簡潔になるかも？」は書いてよさそう。
 
 * たぶんやらない / 遠い未来に
   
-- reader macro
+- [ ] reader macro
   - Lisp 括弧は indent で・・?
-- setjmp / longjmp
+- [ ] setjmp / longjmp
   catch / throw で実装できる？？
   もしくは condition を使うか。
-- ~wchar_t~ -> Lisp char type?
+- [ ] ~wchar_t~ -> Lisp char type?
 
-- type system
-  - ~const~ への代入を警告
-  - せめて宣言部分については型の確認をする。
+- [ ] type system
+  - [ ] ~const~ への代入を警告
+  - [X] せめて宣言部分については型の確認をする。→ [2022-10-10] ~declare~ に型を足すようにして強化。
 
-- a new with-c-syntax using 'Vacietis' as a background.
+- [X] +a new with-c-syntax using 'Vacietis' as a background.+ → やらない。 Vacietis はパーザを使ってないので乗り換える意味が薄い。
 
-- +struct from defclass to defstruct+ defclass にしたいので変更する。
+- [ ] +struct from defclass to defstruct+ defclass にしたいので変更する。
 
-- Issue #4 の件 compound literal (https://en.cppreference.com/w/c/language/compound_literal) と被るのは少し微妙よね。
+- [X] Issue #4 の件 [[https://en.cppreference.com/w/c/language/compound_literal][compound literal]] と被るのは少し微妙よね。　→ [2022-10-10] Statement Expression を入れて突破。 
 
 * 要仕様化
 ** ~typedef~
@@ -52,7 +52,8 @@
 
 ** +各所の展開が、「寄せ」られる。+
 
-これ、バグだと思うので直す。
+これ、バグだと思うので直す。　
+→ 2022-10-10 に修正。
 
 ** enum を symbol-macro にすると、 symbol が使えなくなる。
   enumconst を一度定義すると、後はどこで出てもエラーになる。
