@@ -15,7 +15,6 @@ All of them are in Japanese.
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/2022-08-18-TODO-List][2022-08-18 TODO List]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/todo-list][known bugs and TODO Lists]]
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/Translation-Phases-%E3%81%A8%E3%81%AE%E5%AF%BE%E5%BF%9C][Translation Phases との対応]]
-- [[https://github.com/y2q-actionman/with-c-syntax/wiki/2019-4-19-memo][memo about CPP]] (at 2019/4/19)
 - [[https://github.com/y2q-actionman/with-c-syntax/wiki/%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%81%AE%23%7B%7D%23%E3%83%AA%E3%83%BC%E3%83%80%E3%81%A7%E3%81%AF%E3%81%A9%E3%81%93%E3%81%BE%E3%81%A7C%E3%81%AE%E3%83%AA%E3%83%86%E3%83%A9%E3%83%AB%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%95%E3%81%9B%E3%82%8B%E3%81%8B][デフォルトの#{}#リーダではどこまでCのリテラルに対応させるか]]
 
 * Articles
