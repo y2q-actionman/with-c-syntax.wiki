@@ -111,6 +111,10 @@ scanf はこれら
 - https://lispnews.wordpress.com/2015/09/18/introducing-scanf-in-common-lisp/
 - https://stackoverflow.com/questions/3401156/what-is-the-use-of-the-n-format-specifier-in-c
 
+printf
+
+- https://github.com/splittist/printfcl
+
 # ☐ stdlib.h
 
 - exit は https://www.cliki.net/Portable%20Exit
